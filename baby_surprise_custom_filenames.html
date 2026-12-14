@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#241b3d">
+  <title>A Little Surprise For You</title>
+
+  <style>
+    /* =========================================================
+       EASY DESIGN EDITS
+       Change these colors if you want a different theme.
+       ========================================================= */
+    :root {
+      --night: #171329;
+      --purple: #8e72c8;
+      --pink: #f2a9c8;
+      --cream: #fff8f4;
+      --text: #fff8ff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(142,114,200,.30), transparent 32%),
+        radial-gradient(circle at 85% 75%, rgba(242,169,200,.18), transparent 30%),
+        linear-gradient(145deg, #171329, #292044 55%, #39294f);
+      overflow-x: hidden;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .stars, .float-layer {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .star {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: white; opacity: .65; animation: twinkle 3s infinite ease-in-out;
+    }
+    @keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.5); } }
+    .floaty {
+      position: absolute; bottom: -35px; opacity: 0;
+      animation: floatUp linear forwards; filter: drop-shadow(0 0 8px rgba(255,180,220,.4));
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0); opacity: 0; }
+      15% { opacity: .7; }
+      100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+    }
+
+    .wrap {
+      position: relative; z-index: 1; width: min(920px, 92%);
+      margin: 0 auto; padding: 34px 0 60px;
+    }
+    .topline {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; color: #e9dff8; font: 12px/1.4 Arial, sans-serif;
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    .tiny-heart { color: var(--pink); font-size: 20px; }
+    .hero { text-align: center; padding: 54px 10px 28px; }
+    .eyebrow {
+      color: #e9c7e2; text-transform: uppercase; letter-spacing: 4px;
+      font: 11px Arial, sans-serif;
+    }
+    h1 {
+      font-size: clamp(38px, 8vw, 72px); line-height: 1.04;
+      font-weight: normal; margin: 16px 0;
+      text-shadow: 0 5px 30px rgba(0,0,0,.25);
+    }
+    h1 span { color: var(--pink); font-style: italic; }
+    .subtitle { color: #e6dced; font: 15px/1.8 Arial, sans-serif; max-width: 560px; margin: 0 auto; }
+
+    .main-card {
+      width: min(720px, 100%); margin: 22px auto 0; padding: 22px;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 28px;
+      background: rgba(255,255,255,.075); backdrop-filter: blur(14px);
+      box-shadow: 0 24px 70px rgba(0,0,0,.25);
+    }
+    .photo-frame {
+      width: min(390px, 100%); aspect-ratio: 4 / 4.6; margin: 0 auto;
+      padding: 10px; border-radius: 20px; background: #fff8f4;
+      box-shadow: 0 12px 35px rgba(0,0,0,.24); transform: rotate(-1deg);
+      transition: transform .35s ease;
+    }
+    .photo-frame:hover { transform: rotate(0) scale(1.015); }
+    .photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 12px;
+      display: block; background: linear-gradient(135deg, #e9d7f4, #f8d7e5);
+    }
+    .photo-placeholder {
+      height: 100%; border-radius: 12px; display: grid; place-content: center;
+      text-align: center; color: #6e557e; padding: 24px;
+      background: linear-gradient(135deg, #f5e7f4, #fce4ed);
+      font: 14px/1.7 Arial, sans-serif;
+    }
+    .photo-placeholder strong { font: 30px Georgia, serif; display: block; margin-bottom: 8px; }
+    .photo-caption { text-align: center; color: #f6dce9; font-style: italic; margin: 20px 0 4px; }
+
+    .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 4px; }
+    .btn {
+      border: 0; border-radius: 999px; padding: 12px 18px;
+      background: linear-gradient(135deg, #f0b5d0, #c5a8ed);
+      color: #281b3c; font: bold 13px Arial, sans-serif;
+      box-shadow: 0 7px 18px rgba(0,0,0,.16); transition: transform .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn.secondary { color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); }
+    .hidden-input { display: none; }
+
+    .section {
+      margin: 28px auto 0; width: min(720px, 100%); padding: 25px;
+      border-radius: 24px; background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.13);
+    }
+    .section h2 { text-align: center; font-weight: normal; font-size: 29px; margin: 0 0 15px; }
+    .section h2 span { color: var(--pink); }
+    .letter {
+      color: #f5eaf5; font: 15px/1.95 Arial, sans-serif;
+      white-space: pre-line; text-align: left;
+    }
+    .letter-hidden { display: none; }
+    .reveal { animation: reveal .8s ease both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .music-box { text-align: center; }
+    .music-box p { color: #e5d9ed; font: 13px/1.7 Arial, sans-serif; }
+    audio { width: min(420px, 100%); margin: 8px auto; display: block; }
+    .secret {
+      display: none; margin-top: 15px; padding: 17px; border-radius: 16px;
+      color: #332343; background: #f8dce9; font: italic 17px/1.7 Georgia, serif;
+      text-align: center;
+    }
+    .secret.show { display: block; animation: reveal .7s ease both; }
+    footer { text-align: center; padding: 34px 10px 0; color: #d9c9e5; font: 12px Arial, sans-serif; letter-spacing: 1px; }
+
+    @media (max-width: 520px) {
+      .wrap { padding-top: 22px; }
+      .hero { padding-top: 42px; }
+      .main-card, .section { padding: 17px; }
+      .topline { font-size: 10px; letter-spacing: 1px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="float-layer" id="floatLayer"></div>
+
+  <main class="wrap">
+    <div class="topline">
+      <span>A little place made with love</span>
+      <span class="tiny-heart">♡</span>
+    </div>
+
+    <header class="hero">
+      <div class="eyebrow">just for you, my favorite person</div>
+      <!-- EDIT THE MAIN TITLE HERE -->
+      <h1>For my <span>baby</span> ♡</h1>
+      <!-- EDIT THE SHORT INTRO HERE -->
+      <p class="subtitle">I made this little corner of the internet just to remind you how special you are to me.</p>
+    </header>
+
+    <section class="main-card">
+      <div class="photo-frame">
+        <!-- Put your picture beside index.html and set its filename in PHOTO_FILE below. -->
+        <img id="mainPhoto" src="baby.jpg" alt="Our favorite memory">
+      </div>
+      <!-- EDIT THE PHOTO CAPTION HERE -->
+      <p class="photo-caption" id="photoCaption">One of my favorite views in this world.</p>
+
+      <!-- Change baby.jpg above to your exact image filename, e.g. ourpicture.png. -->
+    </section>
+
+    <section class="section">
+      <h2>A letter <span>for you</span></h2>
+      <p class="letter letter-hidden" id="loveLetter">
+        <!-- EDIT YOUR LETTER TEXT IN THE CONFIG SECTION AT THE BOTTOM OF THIS FILE. -->
+      </p>
+      <div class="controls">
+        <button class="btn" id="letterBtn" type="button">Open my letter ✉</button>
+      </div>
+    </section>
+
+    <section class="section music-box">
+      <h2>Our little <span>soundtrack</span> ♫</h2>
+      <p>Choose one song that reminds you of us. The song stays on this page while it is open.</p>
+      <audio id="songPlayer" src= "song.mp3" controls preload="metadata"></audio>
+      <div class="controls">
+        <button class="btn secondary" id="chooseSongBtn" type="button">Choose our song ♪</button>
+      </div>
+      <input class="hidden-input" id="songPicker" type="file" accept="audio/*">
+    </section>
+
+    <section class="section">
+      <h2>One more <span>thing...</span></h2>
+      <p class="subtitle">There is a tiny message waiting for you.</p>
+      <div class="controls">
+        <button class="btn" id="secretBtn" type="button">Tap for a secret ♡</button>
+      </div>
+      <div class="secret" id="secretMessage"></div>
+    </section>
+
+    <footer>MADE WITH LOVE, JUST FOR YOU ♡</footer>
+  </main>
+
+  <script>
+    /* =========================================================
+       PERSONALIZE YOUR SURPRISE HERE
+       Change the words between the backticks.
+       PHOTO: change src="baby.jpg" in the photo section above.
+       MUSIC: change src="song.mp3" in the music section above.
+       Put both files in the SAME location as this HTML file.
+       Example: index.html, baby.jpg, song.mp3 all together.
+       ========================================================= */
+    const SETTINGS = {
+      letter: `My love,
+
+I hope this little surprise makes you smile. I may not always have the perfect words, but I hope you never doubt how much you mean to me.
+
+Thank you for being part of my days, for the memories we make, and for being someone I always want to choose. Even on ordinary days, you make life feel a little more special.
+
+I am proud of you, I believe in you, and I will keep cheering for you. I love you, baby. Always. ♡`,
+
+      secret: `If I could choose again, in every version of this life, I would still look for you. ♡`,
+      photoCaption: `One of my favorite views in this world.`
+    };
+
+    /* =========================================================
+       LETTER + SECRET MESSAGE
+       Edit the actual wording in SETTINGS near the top of this
+       script. These lines place the words on the page.
+       ========================================================= */
+    document.getElementById('photoCaption').textContent = SETTINGS.photoCaption;
+    document.getElementById('loveLetter').textContent = SETTINGS.letter;
+    document.getElementById('secretMessage').textContent = SETTINGS.secret;
+
+    document.getElementById('letterBtn').addEventListener('click', () => {
+      const letter = document.getElementById('loveLetter');
+      letter.classList.toggle('letter-hidden');
+      letter.classList.add('reveal');
+      document.getElementById('letterBtn').textContent =
+        letter.classList.contains('letter-hidden') ? 'Open my letter ✉' : 'Close my letter ♡';
+    });
+
+    document.getElementById('secretBtn').addEventListener('click', () => {
+      const secret = document.getElementById('secretMessage');
+      secret.classList.toggle('show');
+      document.getElementById('secretBtn').textContent =
+        secret.classList.contains('show') ? 'Hide my secret ♡' : 'Tap for a secret ♡';
+      burstHearts();
+    });
+
+    /* =========================================================
+       DECORATIVE ANIMATIONS
+       These create twinkling stars and floating hearts.
+       ========================================================= */
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 65; i++) {
+      const star = document.createElement('i');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = (Math.random() * 4) + 's';
+      star.style.animationDuration = (2 + Math.random() * 3) + 's';
+      stars.appendChild(star);
+    }
+
+    document.getElementById('mainPhoto').addEventListener('error', function () {
+      this.alt = 'Image not found. Check the filename in the photo section.';
+    });
+
+    const floatLayer = document.getElementById('floatLayer');
+    function floatHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'floaty';
+      heart.textContent = ['♡', '♥', '✦', '✧'][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (13 + Math.random() * 18) + 'px';
+      heart.style.animationDuration = (7 + Math.random() * 7) + 's';
+      floatLayer.appendChild(heart);
+      setTimeout(() => heart.remove(), 15000);
+    }
+    setInterval(floatHeart, 850);
+    function burstHearts() {
+      for (let i = 0; i < 18; i++) setTimeout(floatHeart, i * 55);
+    }
+  </script>
+</body>
+</html>
